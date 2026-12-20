@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* Tokens from the Stitch "Mento Academic Editorial Design System". */
+@theme {
+  --color-primary: #18344b;
+  --color-secondary: #347c78;
+  --color-tertiary: #a9c9bc;
+  --color-accent: #e5a17c;
+  --color-surface: #f6f5f0;
+  --color-card: #ffffff;
+  --color-tinted: #eaf2ef;
+  --color-footer: #122a3b;
+  --color-ink: #18344b;
+  --color-body: #405363;
+  --color-muted: #5c6b76; /* darkened from Stitch #71808C so normal text meets WCAG AA */
+  --color-footer-muted: #c4d1dc;
+  --color-outline: #e1e6e3;
+  --color-danger: #a33a2a;
+
+  --font-display: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-sinhala), system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-base: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --text-display: 56px;
+  --text-display--line-height: 62px;
+  --text-display--letter-spacing: -0.5px;
+  --text-display-sm: 32px;
+  --text-display-sm--line-height: 38px;
+  --text-display-sm--letter-spacing: -0.25px;
+  --text-headline: 40px;
+  --text-headline--line-height: 48px;
+  --text-headline--letter-spacing: -0.25px;
+  --text-headline-md: 30px;
+  --text-headline-md--line-height: 38px;
+  --text-headline-sm: 24px;
+  --text-headline-sm--line-height: 32px;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 700;
+  --text-title: 18px;
+  --text-title--line-height: 26px;
+  --text-title--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-label--letter-spacing: 0.2px;
+  --text-label--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  --default-transition-duration: 150ms;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { @apply bg-surface font-sans text-body-md text-body antialiased; }
+  :focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-accent); }
+  summary::-webkit-details-marker { display: none; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1200px] px-6; }
+  .section { @apply py-12 lg:py-20; }
+  .eyebrow { @apply text-label-sm uppercase tracking-wider text-primary lg:text-label; }
+  .h-section { @apply font-display text-headline-md text-balance text-ink lg:text-headline; }
+  .field {
+    @apply w-full rounded-base border border-muted bg-card px-4 py-2.5 text-body-md text-ink placeholder:text-muted;
+  }
+  .field:focus { @apply border-secondary ring-1 ring-secondary outline-none; }
+  .field[aria-invalid='true'] { @apply border-danger; }
+  .link { @apply font-semibold text-secondary underline underline-offset-4 hover:text-primary; }
+
+  .prose-mento { @apply text-body-lg text-body; }
+  .prose-mento > * + * { @apply mt-5; }
+  .prose-mento h2 { @apply mt-12 font-display text-headline-md text-ink; }
+  .prose-mento h3 { @apply mt-8 text-title-lg text-ink; }
+  .prose-mento ul { @apply list-disc space-y-2 pl-6; }
+  .prose-mento ol { @apply list-decimal space-y-2 pl-6; }
+  .prose-mento strong { @apply font-semibold text-ink; }
+  .prose-mento a { @apply font-semibold text-secondary underline underline-offset-4 hover:text-primary; }
+  .prose-mento blockquote { @apply border-l-2 border-accent pl-5 text-ink; }
+  .prose-mento table { @apply block w-full overflow-x-auto text-body-sm; }
+  .prose-mento th { @apply border-b border-muted py-2 pr-6 text-left font-semibold text-ink; }
+  .prose-mento td { @apply border-b border-outline py-2 pr-6 align-top; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
